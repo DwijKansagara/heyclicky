@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Download, Play, X, ExternalLink } from 'lucide-react';
+import { Keyboard } from '@lucasmarkes/hairline/react';
 
 interface MovWindow {
   id: string;
@@ -73,6 +74,7 @@ const MOV_WINDOWS: MovWindow[] = [
 ];
 
 export const DesktopHero: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [activeZIndex, setActiveZIndex] = useState<Record<string, number>>({});
   const [activeVideo, setActiveVideo] = useState<{ id: string; title: string; filename: string } | null>(null);
 
@@ -123,6 +125,23 @@ export const DesktopHero: React.FC = () => {
           {/* Micro-subtext */}
           <div className="mt-4 text-xs font-mono text-[#666666] max-w-lg text-center lowercase leading-relaxed">
             windows 10/11 · made by <span className="text-[#000000] font-medium">dwij kansagara</span> · mit licensed open-source port of farzaa/clicky · powered by google gemini
+          </div>
+
+          {/* Interactive Isometric Shortcut Stage (Hairline) */}
+          <div
+            aria-hidden="true"
+            className="mt-8 inline-flex items-center gap-4 px-5 py-3 rounded-xl bg-white/90 border border-[#D5D5D5] shadow-sm"
+          >
+            <Keyboard
+              theme="light"
+              play={!shouldReduceMotion}
+              intensity={0.7}
+              className="w-24 h-16 text-[#221898]"
+            />
+            <div className="text-left font-mono text-[11px] leading-snug text-[#444444] lowercase">
+              <div className="text-[#000000] font-medium">ctrl + alt push-to-talk</div>
+              <div>instant voice &amp; screen cursor</div>
+            </div>
           </div>
         </motion.div>
       </div>

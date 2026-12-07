@@ -3,17 +3,32 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --hc-bg: #F5F5F5;
+    --hc-surface: #FFFFFF;
+    --hc-ink: #000000;
+    --hc-muted: #555555;
+    --hc-cobalt: #221898;
+    --hc-border: #D5D5D5;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #F5F5F5;
-    color: #000000;
+    background-color: var(--hc-bg);
+    color: var(--hc-ink);
   }
 
   body {
-    background-color: #F5F5F5;
-    color: #000000;
+    background-color: var(--hc-bg);
+    color: var(--hc-ink);
     min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--hc-cobalt);
+    outline-offset: 2px;
   }
 }
 
@@ -34,7 +49,9 @@
   font-family: 'Inter', sans-serif;
   font-weight: 500;
   letter-spacing: -0.01em;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-property: transform, box-shadow, filter;
+  transition-duration: 0.15s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
