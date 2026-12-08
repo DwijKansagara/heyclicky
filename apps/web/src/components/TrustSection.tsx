@@ -6,7 +6,7 @@ export const TrustSection: React.FC = () => {
     <section id="trust" className="w-full bg-[#F5F5F5] py-20 px-4 border-t border-[#E5E5E5]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="font-mono text-xs text-[#888888] lowercase mb-2">privacy & security</div>
+          <div className="font-mono text-xs text-[#595959] lowercase mb-2">privacy & security</div>
           <h2 className="font-sans font-medium text-3xl sm:text-4xl text-[#000000] lowercase tracking-tight">
             engineered with strict privacy boundaries
           </h2>

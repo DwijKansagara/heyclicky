@@ -23,7 +23,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ icon, tag, title, description
               {badge}
             </span>
           )}
-          <span className="font-mono text-[11px] text-[#888888]">{tag}</span>
+          <span className="font-mono text-[11px] text-[#595959]">{tag}</span>
         </div>
       </div>
       <h3 className="font-sans font-medium text-lg text-[#000000] lowercase mb-2">
@@ -49,7 +49,7 @@ export const FeaturesSection: React.FC = () => {
     <section id="features" className="w-full bg-[#F5F5F5] py-20 px-4 border-t border-[#E5E5E5]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="font-mono text-xs text-[#888888] lowercase mb-2">capabilities</div>
+          <div className="font-mono text-xs text-[#595959] lowercase mb-2">capabilities</div>
           <h2 className="font-sans font-medium text-3xl sm:text-4xl text-[#000000] lowercase tracking-tight">
             everything clicky can do for you
           </h2>
