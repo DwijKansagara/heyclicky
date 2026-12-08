@@ -6,7 +6,7 @@ export const PricingSection: React.FC = () => {
     <section id="pricing" className="w-full bg-[#F5F5F5] py-20 px-4 border-t border-[#E5E5E5]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="font-mono text-xs text-[#888888] lowercase mb-2">pricing & plans</div>
+          <div className="font-mono text-xs text-[#595959] lowercase mb-2">pricing & plans</div>
           <h2 className="font-sans font-medium text-3xl sm:text-4xl text-[#000000] lowercase tracking-tight">
             100% free forever for windows
           </h2>
@@ -20,7 +20,7 @@ export const PricingSection: React.FC = () => {
           {/* Free Tier */}
           <div className="bg-card rounded-lg p-6 border border-[#E0E0E0] shadow-sm flex flex-col justify-between">
             <div>
-              <div className="font-mono text-xs text-[#888888] lowercase mb-1">starter</div>
+              <div className="font-mono text-xs text-[#595959] lowercase mb-1">starter</div>
               <h3 className="font-sans font-medium text-2xl text-[#000000] lowercase">free tier</h3>
               <div className="mt-4 flex items-baseline">
                 <span className="font-sans font-medium text-4xl text-[#000000]">$0</span>
@@ -115,7 +115,7 @@ export const PricingSection: React.FC = () => {
           {/* Max Tier (Official $100/mo -> $0 Free) */}
           <div className="bg-card rounded-lg p-6 border border-[#E0E0E0] shadow-sm flex flex-col justify-between">
             <div>
-              <div className="font-mono text-xs text-[#888888] lowercase mb-1">autonomous</div>
+              <div className="font-mono text-xs text-[#595959] lowercase mb-1">autonomous</div>
               <h3 className="font-sans font-medium text-2xl text-[#000000] lowercase">max tier</h3>
               <div className="mt-4 flex items-baseline">
                 <span className="font-sans font-medium text-4xl text-[#000000]">$0</span>

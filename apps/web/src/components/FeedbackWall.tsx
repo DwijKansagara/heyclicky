@@ -50,7 +50,7 @@ const FEEDBACK: FeedbackItem[] = [
     handle: "@sarahlind",
     avatarText: "SL",
     role: "Product Lead",
-    quote: "the little expressive cursor characters (^ ω ^ and poppy) give it so much heart. it actually feels alive on your desktop.",
+    quote: "the little expressive cursor characters (^ Ï‰ ^ and poppy) give it so much heart. it actually feels alive on your desktop.",
   },
 ];
 
@@ -59,7 +59,7 @@ export const FeedbackWall: React.FC = () => {
     <section className="w-full bg-[#F5F5F5] py-20 px-4 border-t border-[#E5E5E5]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="font-mono text-xs text-[#888888] lowercase mb-2">community</div>
+          <div className="font-mono text-xs text-[#595959] lowercase mb-2">community</div>
           <h2 className="font-sans font-medium text-3xl sm:text-4xl text-[#000000] lowercase tracking-tight">
             what builders are saying
           </h2>
@@ -86,7 +86,7 @@ export const FeedbackWall: React.FC = () => {
                     {item.name}
                   </div>
                   <div className="font-mono text-[10px] text-[#777777] lowercase">
-                    {item.handle} · {item.role}
+                    {item.handle} Â· {item.role}
                   </div>
                 </div>
               </div>

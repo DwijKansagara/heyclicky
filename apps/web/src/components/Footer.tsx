@@ -14,14 +14,14 @@ export const Footer: React.FC = () => {
             mit licensed &mdash; open source (based on <a href="https://github.com/farzaa/clicky" target="_blank" rel="noreferrer" className="underline hover:text-[#000000]">farzaa/clicky</a>). while the official commercial app charges for full features, this open-source windows build unlocks every feature 100% free forever.
           </p>
           <div className="mt-3 font-mono text-[11px] text-[#777777]">
-            crafted by <span className="text-[#000000] font-medium">dwij kansagara</span> · powered by google gemini
+            crafted by <span className="text-[#000000] font-medium">dwij kansagara</span> Â· powered by google gemini
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-6 font-mono text-xs">
           <a
             href="https://github.com/DwijKansagara/heyclicky/releases/download/v1.1.7/HeyClicky.Setup.1.1.7.exe"
-            className="text-[#0F7FFF] font-medium hover:underline flex items-center"
+            className="text-[#005EC4] font-medium hover:underline flex items-center"
           >
             <Download className="w-3.5 h-3.5 mr-1" />
             download .exe

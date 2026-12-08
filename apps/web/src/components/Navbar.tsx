@@ -73,7 +73,7 @@ export const Navbar: React.FC = () => {
             <span className="text-[#666666] hidden sm:inline">{timeStr}</span>
             <a
               href="https://github.com/DwijKansagara/heyclicky/releases/download/v1.1.7/HeyClicky.Setup.1.1.7.exe"
-              className="text-[#0F7FFF] font-sans font-medium hover:underline text-xs"
+              className="text-[#005EC4] font-sans font-medium hover:underline text-xs"
             >
               get heyclicky (.exe)
             </a>
@@ -111,9 +111,9 @@ export const Navbar: React.FC = () => {
             {/* Click Wheel */}
             <div className="mt-5 mx-auto w-36 h-36 rounded-full bg-[#2A2A2A] border border-[#3A3A3A] flex items-center justify-center relative shadow-inner">
               <span className="absolute top-2 text-[10px] text-gray-400 uppercase tracking-widest font-mono">menu</span>
-              <span className="absolute bottom-2 text-[10px] text-gray-400">▶||</span>
-              <span className="absolute left-3 text-[10px] text-gray-400">|◀◀</span>
-              <span className="absolute right-3 text-[10px] text-gray-400">▶▶|</span>
+              <span className="absolute bottom-2 text-[10px] text-gray-400">â–¶||</span>
+              <span className="absolute left-3 text-[10px] text-gray-400">|â—€â—€</span>
+              <span className="absolute right-3 text-[10px] text-gray-400">â–¶â–¶|</span>
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
                 className="w-14 h-14 rounded-full bg-[#1A1A1A] hover:bg-[#222222] border border-[#333333] flex items-center justify-center active:scale-95 transition-transform"
