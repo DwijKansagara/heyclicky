@@ -1,0 +1,66 @@
+[package]
+name = "heyclicky"
+version = "1.2.0"
+description = "HeyClicky for Windows — 100% Free, Open-Source AI Desktop Buddy (Google Gemini + Edge Neural TTS)"
+authors = ["Dwij Kansagara <dwijkansagara150911@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/DwijKansagara/heyclicky"
+edition = "2021"
+
+[features]
+default = []
+custom-protocol = ["tauri/custom-protocol"]
+
+[lib]
+name = "heyclicky_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "heyclicky"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+tokio-util = "0.7"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "native-tls"] }
+regex = "1"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+cpal = "0.15"
+hound = "3.5"
+rodio = { version = "0.20", default-features = false, features = ["mp3", "wav"] }
+tungstenite = { version = "0.26", features = ["native-tls"] }
+parking_lot = "0.12"
+dirs = "6"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_Security_Credentials",
+    "Win32_Storage_FileSystem",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"
+codegen-units = 1

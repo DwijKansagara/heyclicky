@@ -16,3 +16,7 @@ reference/
 *.pdb
 dist-renderer/
 dist-electron/
+target/
+**/target/
+.dev.vars
+apps/desktop/src-tauri/gen/

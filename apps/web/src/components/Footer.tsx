@@ -1,33 +1,53 @@
 import React from 'react';
-import { Heart, Github, Download, ExternalLink } from 'lucide-react';
+import { Github, Download, ExternalLink, Archive } from 'lucide-react';
+import { INSTALLER_URL, PORTABLE_URL, REPO_URL } from '../lib/cache';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full bg-[#F5F5F5] py-14 px-4 border-t border-[#E5E5E5] text-xs font-sans text-[#666666]">
+    <footer className="w-full bg-[#F5F5F5] py-14 px-4 border-t border-[#E5E5E5] text-xs font-sans text-[#595959]">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div>
           <div className="flex items-center space-x-2 text-[#000000] font-medium text-sm mb-2">
             <span>heyclicky for windows</span>
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#EAEAEA] text-[#333333]">v1.1.7</span>
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#EAEAEA] text-[#333333]">v1.2.0</span>
           </div>
           <p className="lowercase max-w-md leading-relaxed text-[#555555]">
-            mit licensed &mdash; open source (based on <a href="https://github.com/farzaa/clicky" target="_blank" rel="noreferrer" className="underline hover:text-[#000000]">farzaa/clicky</a>). while the official commercial app charges for full features, this open-source windows build unlocks every feature 100% free forever.
+            mit licensed &mdash; free open-source windows port inspired by{' '}
+            <a
+              href="https://github.com/farzaa/clicky"
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-[#000000]"
+            >
+              farzaa/clicky
+            </a>{' '}
+            &amp;{' '}
+            <a
+              href="https://www.heyclicky.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-[#000000]"
+            >
+              heyclicky.com
+            </a>
+            . all capabilities unlocked at $0 forever.
           </p>
-          <div className="mt-3 font-mono text-[11px] text-[#777777]">
-            crafted by <span className="text-[#000000] font-medium">dwij kansagara</span> Â· powered by google gemini
+          <div className="mt-3 font-mono text-[11px] text-[#595959]">
+            made by <span className="text-[#000000] font-medium">dwij kansagara</span> &middot; rust + tauri v2 &middot; google gemini &middot; edge neural tts
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 font-mono text-xs">
-          <a
-            href="https://github.com/DwijKansagara/heyclicky/releases/download/v1.1.7/HeyClicky.Setup.1.1.7.exe"
-            className="text-[#005EC4] font-medium hover:underline flex items-center"
-          >
+        <div className="flex flex-wrap items-center gap-5 font-mono text-xs">
+          <a href={INSTALLER_URL} className="text-[#005EC4] font-medium hover:underline flex items-center">
             <Download className="w-3.5 h-3.5 mr-1" />
-            download .exe
+            installer (.exe)
+          </a>
+          <a href={PORTABLE_URL} className="text-[#000000] font-medium hover:underline flex items-center">
+            <Archive className="w-3.5 h-3.5 mr-1" />
+            portable (.zip)
           </a>
           <a
-            href="https://github.com/DwijKansagara/heyclicky"
+            href={REPO_URL}
             target="_blank"
             rel="noreferrer"
             className="hover:text-[#000000] flex items-center transition-colors"
@@ -36,15 +56,7 @@ export const Footer: React.FC = () => {
             github
           </a>
           <a
-            href="https://github.com/DwijKansagara/heyclicky/releases"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-[#000000] transition-colors"
-          >
-            releases
-          </a>
-          <a
-            href="https://aistudio.google.com"
+            href="https://aistudio.google.com/apikey"
             target="_blank"
             rel="noreferrer"
             className="hover:text-[#000000] flex items-center transition-colors"

@@ -1,96 +1,85 @@
 import React from 'react';
-import { Heart, MessageSquare } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 
-interface FeedbackItem {
+interface Reaction {
   name: string;
   handle: string;
-  avatarText: string;
+  date: string;
   quote: string;
-  role: string;
+  url: string;
+  initials: string;
 }
 
-const FEEDBACK: FeedbackItem[] = [
+const OFFICIAL_REACTIONS: Reaction[] = [
   {
-    name: "Alex Rivera",
-    handle: "@arivera_dev",
-    avatarText: "AR",
-    role: "Full-Stack Engineer",
-    quote: "having clicky on windows feels like having a senior engineer sitting next to me. the ctrl+alt push to talk is so fluid, and the pointing overlay blew my mind.",
+    name: 'Greg Brockman',
+    handle: '@gdb',
+    date: '5/30/26',
+    quote: 'GPT Realtime 2 unlocks some real magic',
+    url: 'https://x.com/gdb/status/2060955146952077653',
+    initials: 'GB',
   },
   {
-    name: "Elena Rostova",
-    handle: "@erostova",
-    avatarText: "ER",
-    role: "UX Designer",
-    quote: "the 2d and 3d screen annotations are unlike anything else. watching it highlight figma buttons and rotate models directly on my screen is pure magic.",
-  },
-  {
-    name: "Marcus Vance",
-    handle: "@marcus_v",
-    avatarText: "MV",
-    role: "Founder & CTO",
-    quote: "the fact that dwij open-sourced the entire windows build and made it free with google gemini is huge. no $100/mo subscription, just pure native speed.",
-  },
-  {
-    name: "Priya Sharma",
-    handle: "@priyacodes",
-    avatarText: "PS",
-    role: "AI Researcher",
-    quote: "gemini 2.5 flash responds almost instantaneously. by far the cleanest desktop voice assistant experience i have ever used on windows 11.",
-  },
-  {
-    name: "David Kim",
-    handle: "@dkim_builds",
-    avatarText: "DK",
-    role: "Software Architect",
-    quote: "drive mode with the escape kill switch is executed with immense care. persistent permissions mean zero annoying popups during long workflows.",
-  },
-  {
-    name: "Sarah Lindqvist",
-    handle: "@sarahlind",
-    avatarText: "SL",
-    role: "Product Lead",
-    quote: "the little expressive cursor characters (^ Ï‰ ^ and poppy) give it so much heart. it actually feels alive on your desktop.",
+    name: 'Josh Pigford',
+    handle: '@Shpigford',
+    date: '4/27/26',
+    quote: "dear lord baby jesus please hide this from all the ai grifters so they don't ruin it.",
+    url: 'https://x.com/Shpigford/status/2048709008836420092',
+    initials: 'JP',
   },
 ];
 
 export const FeedbackWall: React.FC = () => {
   return (
     <section className="w-full bg-[#F5F5F5] py-20 px-4 border-t border-[#E5E5E5]">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="font-mono text-xs text-[#595959] lowercase mb-2">community</div>
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="font-mono text-xs text-[#595959] lowercase mb-2">feedback</div>
           <h2 className="font-sans font-medium text-3xl sm:text-4xl text-[#000000] lowercase tracking-tight">
-            what builders are saying
+            they use it everyday
           </h2>
-          <p className="mt-3 text-sm text-[#666666] lowercase font-sans">
-            loved by software engineers, designers, founders, and students worldwide.
+          <p className="mt-3 text-sm text-[#595959] lowercase font-sans">
+            public reactions from heyclicky.com community posts (this repo is the free open-source windows port by dwij kansagara).
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {FEEDBACK.map((item, idx) => (
-            <div 
-              key={idx}
-              className="bg-card rounded-lg p-5 border border-[#E0E0E0] shadow-sm flex flex-col justify-between"
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {OFFICIAL_REACTIONS.map((item) => (
+            <a
+              key={item.handle}
+              href={item.url}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-white rounded-lg border border-[#D5D5D5] shadow-os-window overflow-hidden hover:-translate-y-0.5 transition-transform block"
             >
-              <p className="font-sans text-xs text-[#333333] lowercase leading-relaxed mb-4">
-                &ldquo;{item.quote}&rdquo;
-              </p>
-              <div className="flex items-center space-x-3 pt-3 border-t border-[#F0F0F0]">
-                <div className="w-8 h-8 rounded-full bg-[#EAEAEA] text-[#000000] font-mono text-xs flex items-center justify-center font-medium">
-                  {item.avatarText}
+              <div className="os-titlebar h-7 px-3 flex items-center justify-between">
+                <div className="flex items-center space-x-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF736A]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#19C332]" />
                 </div>
-                <div>
-                  <div className="font-sans font-medium text-xs text-[#000000] lowercase">
-                    {item.name}
+                <span className="font-mono text-[10px] text-[#595959] flex items-center gap-1">
+                  x.com {item.handle} <ExternalLink className="w-2.5 h-2.5" />
+                </span>
+              </div>
+              <div className="p-6">
+                <p className="font-sans text-sm text-[#000000] leading-relaxed mb-5">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+                <div className="flex items-center justify-between pt-4 border-t border-[#F0F0F0]">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 rounded-full bg-[#EAEAEA] text-[#000000] font-mono text-xs flex items-center justify-center font-medium">
+                      {item.initials}
+                    </div>
+                    <div>
+                      <div className="font-sans font-medium text-xs text-[#000000]">{item.name}</div>
+                      <div className="font-mono text-[10px] text-[#595959]">{item.handle} · {item.date}</div>
+                    </div>
                   </div>
-                  <div className="font-mono text-[10px] text-[#777777] lowercase">
-                    {item.handle} Â· {item.role}
-                  </div>
+                  <span className="font-mono text-[10px] text-[#005EC4]">view post</span>
                 </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>

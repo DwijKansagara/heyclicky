@@ -1,4 +1,4 @@
-name: Release Windows Desktop Installer
+name: Release Windows Desktop Installer (Tauri v2)
 
 on:
   push:
@@ -13,54 +13,20 @@ jobs:
   build-windows:
     runs-on: windows-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          submodules: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build packages
-        run: |
-          npm run build:shared
-          npm run build:extension
-          npm run build:web
-          npm run build:desktop
-
-      - name: Package Windows Installer (.exe)
-        run: npm run package:windows
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+      - run: npm run build:renderer --workspace=@heyclicky/desktop
+      - run: cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
+      - uses: tauri-apps/tauri-action@v0
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Create GitHub Release and Upload Installer
-        uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/v')
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          files: |
-            apps/desktop/dist/*.exe
-            apps/desktop/dist/*.blockmap
-          name: HeyClicky for Windows ${{ github.ref_name }} (100% Free & Open Source)
-          body: |
-            ## HeyClicky for Windows ${{ github.ref_name }}
-            ### 100% Free, Open Source & Powered by Google Gemini
-            
-            **Created by Dwij Kansagara** · MIT Licensed (based on `farzaa/clicky`)
-            
-            - **Native Windows 10/11 Desktop Experience** with floating island & cursor buddy (`^ ω ^`, `{ ^-^ }`, `(¬_¬)`)
-            - **Google Gemini Engine (`@google/genai`)**: Gemini Flash for low-latency voice/vision/pointing; Gemini Pro for deep agent planning and 3D scenes.
-            - **100% Free Forever**: Zero paywalls, zero artificial caps. Simply enter your Google AI Studio API key (`aistudio.google.com`).
-            - **Screen-Aware Dictation**: 117 languages, auto-grammar, custom dictionary, terminal newline safety.
-            - **On-Screen 2D Drawing & Scroll Tracking**: Smoothly tracks viewport and map scrolls.
-            - **Interactive 3D Visualizer**: Real-time Three.js scene generation.
-            - **Parallel Agent Buddies**: Multi-job state machine with checkpoint resumption and 20-min watchdog.
-            - **HeyClicky Drive**: Autonomous Windows control with persistent "Allow Always" permission and instant mouse/voice/Esc kill-switch.
-            - **Companion Chromium Browser Extension** included in `/apps/extension`.
-          draft: false
-          prerelease: false
+          projectPath: apps/desktop
+          tagName: ${{ github.ref_name }}
+          releaseName: "HeyClicky for Windows ${{ github.ref_name }} (100% Free & Open Source)"
+          releaseBody: "Native Rust + Tauri v2 Windows 10/11 replica of Clicky/HeyClicky powered by Google Gemini & free Microsoft Edge Neural TTS. Made by Dwij Kansagara · MIT Licensed."

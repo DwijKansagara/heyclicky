@@ -1,38 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import FloatingIsland from './FloatingIsland.js';
-import CursorCompanion from './CursorCompanion.js';
-import CanvasDrawingOverlay from './CanvasDrawingOverlay.js';
-import SidebarWindow from './SidebarWindow.js';
-import SettingsView from './SettingsView.js';
-import OnboardingTour from './OnboardingTour.js';
+import PanelApp from './PanelApp';
+import OverlayApp from './OverlayApp';
 
 export default function App() {
-  const [hash, setHash] = useState(window.location.hash || '#island');
+  const [hash, setHash] = useState(window.location.hash || '#panel');
 
   useEffect(() => {
-    const onHashChange = () => setHash(window.location.hash || '#island');
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const onHash = () => setHash(window.location.hash || '#panel');
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   if (hash.startsWith('#overlay')) {
-    return (
-      <div className="relative w-screen h-screen overflow-hidden pointer-events-none">
-        <CanvasDrawingOverlay />
-        <CursorCompanion />
-      </div>
-    );
+    return <OverlayApp />;
   }
-
-  if (hash.startsWith('#sidebar')) {
-    const urlParams = new URLSearchParams(hash.split('?')[1] || '');
-    const tab = urlParams.get('tab') || 'chat';
-    if (tab === 'onboarding') {
-      return <OnboardingTour onFinish={() => (window.location.hash = '#sidebar?tab=chat')} />;
-    }
-    return <SidebarWindow initialTab={tab} />;
-  }
-
-  // Default: Floating Island
-  return <FloatingIsland />;
+  return <PanelApp />;
 }

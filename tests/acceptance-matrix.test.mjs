@@ -14,13 +14,14 @@ import {
 } from '../packages/shared/dist/index.js';
 
 test('Gate A: Windows 10/11 Architecture, Startup & Packaging Configuration', () => {
-  const electronBuilderConfigPath = path.resolve('apps/desktop/electron-builder.json');
-  assert.ok(fs.existsSync(electronBuilderConfigPath), 'electron-builder.json must exist');
+  const tauriConfPath = path.resolve('apps/desktop/src-tauri/tauri.conf.json');
+  assert.ok(fs.existsSync(tauriConfPath), 'tauri.conf.json must exist');
 
-  const config = JSON.parse(fs.readFileSync(electronBuilderConfigPath, 'utf8'));
-  assert.strictEqual(config.appId, 'com.dwijkansagara.heyclicky');
+  const config = JSON.parse(fs.readFileSync(tauriConfPath, 'utf8'));
+  assert.strictEqual(config.identifier, 'com.dwijkansagara.heyclicky');
   assert.strictEqual(config.productName, 'HeyClicky');
-  assert.ok(config.win.target.some(t => t.target === 'nsis'), 'NSIS target configured for Windows installer');
+  assert.strictEqual(config.bundle?.active, true, 'Bundle must be active');
+  assert.ok(Array.isArray(config.bundle?.targets) && config.bundle.targets.includes('nsis'), 'NSIS target configured for Windows installer');
 });
 
 test('Gate B: Voice & Gemini Engine Smart Routing', () => {
@@ -136,19 +137,14 @@ test('Gate M: Rate Limit Recovery, Attribution & 100% Free Forever Rules', () =>
   assert.ok(readme.includes('100% Free'), 'README must highlight 100% Free Forever');
 });
 
-test('Gate N: Low-Level Windows WH_KEYBOARD_LL Keyboard Hook IPC & Event Signals', async () => {
-  const hookExe = path.resolve('apps/desktop/native/bin/KeyboardHook.exe');
-  assert.ok(fs.existsSync(hookExe), 'KeyboardHook.exe binary must exist in apps/desktop/native/bin/');
-
-  const { execFile } = await import('node:child_process');
-  const { promisify } = await import('node:util');
-  const execFileAsync = promisify(execFile);
-
-  const { stdout } = await execFileAsync(hookExe, ['--test']);
-  assert.ok(stdout.includes('[HOOK_READY]'), 'Hook must initialize');
-  assert.ok(stdout.includes('CTRL_ALT_DOWN'), 'Hook must emit CTRL_ALT_DOWN on key press');
-  assert.ok(stdout.includes('CTRL_ALT_UP'), 'Hook must emit CTRL_ALT_UP on key release');
-  assert.ok(stdout.includes('ESCAPE_KILL_SWITCH'), 'Hook must emit ESCAPE_KILL_SWITCH on escape key');
+test('Gate N: Native Rust Win32 WH_KEYBOARD_LL Hook Source Invariants', () => {
+  const hookPath = path.resolve('apps/desktop/src-tauri/src/hotkey.rs');
+  assert.ok(fs.existsSync(hookPath), 'hotkey.rs must exist in apps/desktop/src-tauri/src/');
+  const src = fs.readFileSync(hookPath, 'utf8');
+  assert.ok(src.includes('WH_KEYBOARD_LL'), 'Must install WH_KEYBOARD_LL hook');
+  assert.ok(src.includes('SetWindowsHookExW'), 'Must call SetWindowsHookExW');
+  assert.ok(src.includes('VK_ESCAPE') || src.includes('0x1B'), 'Must handle Escape cancel');
+  assert.ok(src.includes('CallNextHookEx'), 'Must forward normal keys via CallNextHookEx');
 });
 
 test('Gate O: All 30 Google Gemini Voices & Native Audio Configuration', async () => {

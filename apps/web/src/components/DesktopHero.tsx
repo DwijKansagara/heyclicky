@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Download, Play, X, ExternalLink } from 'lucide-react';
+import { Download, Play, X, ExternalLink, Archive } from 'lucide-react';
 import { Keyboard } from '@lucasmarkes/hairline/react';
+import { INSTALLER_URL, PORTABLE_URL } from '../lib/cache';
 
 interface MovWindow {
   id: string;
@@ -11,65 +12,62 @@ interface MovWindow {
   initialX: number;
   initialY: number;
   width: number;
-  height: number;
-  rotation?: number;
+  rotation: number;
+  isLcp?: boolean;
 }
 
+// Verified official HeyClicky YouTube demo videos (checked via YouTube oEmbed)
 const MOV_WINDOWS: MovWindow[] = [
   {
     id: 'hello',
     filename: 'hello.mov',
-    title: 'introducing heyclicky',
-    youtubeId: '3u_vIdn3NYk',
-    initialX: 60,
-    initialY: 20,
-    width: 320,
-    height: 200,
-    rotation: -1,
+    title: 'hi im clicky',
+    youtubeId: 'ER8TCqFjaYI',
+    initialX: 30,
+    initialY: 10,
+    width: 310,
+    rotation: -1.5,
+    isLcp: true,
   },
   {
     id: 'draw',
     filename: 'heyclicky-draw.mov',
-    title: 'real-time 2d screen drawing',
-    youtubeId: 'dQw4w9WgXcQ',
-    initialX: 860,
-    initialY: 40,
+    title: 'we built an ai that draws on your screen',
+    youtubeId: 'nT16HPxYX-s',
+    initialX: 900,
+    initialY: 20,
     width: 310,
-    height: 195,
     rotation: 1.5,
   },
   {
-    id: 'usecase',
-    filename: 'usecase.mov',
-    title: 'multi-step app walkthrough',
-    youtubeId: 'jNQXAC9IVRw',
-    initialX: 80,
-    initialY: 380,
-    width: 330,
-    height: 205,
+    id: 'realtime',
+    filename: 'it-draws-too-omg.mov',
+    title: 'introducing real-time graphics',
+    youtubeId: 'YlW_-hdw7hs',
+    initialX: 50,
+    initialY: 320,
+    width: 310,
     rotation: 1,
   },
   {
-    id: 'draws-too',
-    filename: 'it-draws-too-omg.mov',
-    title: 'interactive 3d models',
-    youtubeId: '9bZkp7q19f0',
-    initialX: 870,
-    initialY: 370,
+    id: 'agents',
+    filename: 'usecase.mov',
+    title: 'introducing agent buddies',
+    youtubeId: 'qlFgqOVcfdg',
+    initialX: 890,
+    initialY: 320,
     width: 310,
-    height: 195,
-    rotation: -1.5,
+    rotation: -1.2,
   },
   {
-    id: 'daddyshome',
-    filename: 'daddyshome.mov',
-    title: 'heyclicky drive autonomous control',
-    youtubeId: 'kJQP7kiw5Fk',
-    initialX: 480,
-    initialY: 440,
-    width: 320,
-    height: 200,
-    rotation: 0.5,
+    id: 'windows',
+    filename: 'windows.mov',
+    title: 'heyclicky is now on windows',
+    youtubeId: 'xd6zqghDDb0',
+    initialX: 465,
+    initialY: 390,
+    width: 310,
+    rotation: 0.4,
   },
 ];
 
@@ -77,60 +75,71 @@ export const DesktopHero: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const [activeZIndex, setActiveZIndex] = useState<Record<string, number>>({});
   const [activeVideo, setActiveVideo] = useState<{ id: string; title: string; filename: string } | null>(null);
+  const [fallbackIds, setFallbackIds] = useState<Record<string, boolean>>({});
 
   const bringToFront = (id: string) => {
-    const highest = Math.max(0, ...Object.values(activeZIndex)) + 1;
-    setActiveZIndex(prev => ({ ...prev, [id]: highest }));
+    const highest = Math.max(10, ...Object.values(activeZIndex)) + 1;
+    setActiveZIndex((prev) => ({ ...prev, [id]: highest }));
   };
 
   return (
-    <section className="relative w-full min-h-[820px] bg-desktop-dots pt-16 pb-24 px-4 overflow-hidden select-none">
+    <section className="relative w-full min-h-[780px] bg-desktop-dots pt-14 pb-20 px-4 overflow-hidden select-none">
       {/* Centered Main Stage */}
       <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
-        {/* Wordmark */}
-        <motion.h1 
-          initial={{ opacity: 0, y: 12 }}
+        <div className="mb-3 font-mono text-xs text-[#595959] tracking-widest" aria-hidden="true">
+          ^ &omega; ^ &nbsp;&middot;&nbsp; {'{ ^-^ }'} &nbsp;&middot;&nbsp; (&not;_&not;)
+        </div>
+
+        <motion.h1
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="font-sans font-medium text-6xl sm:text-7xl md:text-8xl tracking-tight text-[#000000] lowercase"
+          transition={{ duration: 0.35 }}
+          className="font-sans font-medium text-6xl sm:text-7xl md:text-[88px] leading-none tracking-tight text-[#000000] lowercase"
         >
           heyclicky
         </motion.h1>
 
-        {/* Subtitle */}
-        <motion.p 
-          initial={{ opacity: 0, y: 12 }}
+        <motion.p
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-          className="mt-4 text-base sm:text-lg md:text-xl text-[#333333] max-w-2xl font-sans lowercase leading-relaxed"
+          transition={{ duration: 0.35, delay: 0.08 }}
+          className="mt-4 text-base sm:text-lg text-[#333333] max-w-xl font-sans lowercase leading-relaxed"
         >
-          a buddy for your computer. talks, points, draws, drives, and helps you get things done. 100% free and open-source for windows.
+          an ai buddy that lives next to your windows cursor. talks, points, draws, and teaches you any app — 100% free &amp; open source.
         </motion.p>
 
-        {/* Signature Aqua Glass Button */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
+        {/* Primary Aqua Glass CTA + Portable ZIP */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.35, delay: 0.2 }}
-          className="mt-8 flex flex-col items-center"
+          transition={{ duration: 0.3, delay: 0.14 }}
+          className="mt-7 flex flex-col items-center"
         >
-          <a
-            href="https://github.com/DwijKansagara/heyclicky/releases/download/v1.1.7/HeyClicky.Setup.1.1.7.exe"
-            className="btn-aqua-glass px-8 py-3.5 text-base sm:text-lg font-medium shadow-aqua-glass group"
-          >
-            <Download className="w-5 h-5 mr-2.5 text-[#000000] group-hover:translate-y-0.5 transition-transform" />
-            <span>download for windows (.exe)</span>
-          </a>
-
-          {/* Micro-subtext */}
-          <div className="mt-4 text-xs font-mono text-[#666666] max-w-lg text-center lowercase leading-relaxed">
-            windows 10/11 · made by <span className="text-[#000000] font-medium">dwij kansagara</span> · mit licensed open-source port of farzaa/clicky · powered by google gemini
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={INSTALLER_URL}
+              className="btn-aqua-glass px-8 py-3.5 text-base sm:text-[18px] font-medium shadow-aqua-glass group"
+            >
+              <Download className="w-5 h-5 mr-2.5 text-[#000000] group-hover:translate-y-0.5 transition-transform" />
+              <span>download for windows (.exe)</span>
+            </a>
+            <a
+              href={PORTABLE_URL}
+              className="px-5 py-3 rounded-full bg-white hover:bg-[#EFEFEF] border border-[#CCCCCC] text-sm font-medium text-[#000000] lowercase inline-flex items-center transition-colors shadow-sm"
+            >
+              <Archive className="w-4 h-4 mr-2" />
+              portable (.zip)
+            </a>
           </div>
 
-          {/* Interactive Isometric Shortcut Stage (Hairline) */}
+          <div className="mt-4 text-xs font-mono text-[#595959] max-w-xl text-center lowercase leading-relaxed">
+            windows 10/11 &middot; made by <span className="text-[#000000] font-medium">dwij kansagara</span> &middot; mit licensed port of farzaa/clicky &middot; google gemini + edge neural tts
+          </div>
+
+          {/* Interactive Isometric Hairline Keyboard */}
           <div
             aria-hidden="true"
-            className="mt-8 inline-flex items-center gap-4 px-5 py-3 rounded-xl bg-white/90 border border-[#D5D5D5] shadow-sm"
+            className="mt-7 inline-flex items-center gap-4 px-5 py-3 rounded-xl bg-white/95 border border-[#D5D5D5] shadow-sm"
           >
             <Keyboard
               theme="light"
@@ -140,16 +149,20 @@ export const DesktopHero: React.FC = () => {
             />
             <div className="text-left font-mono text-[11px] leading-snug text-[#444444] lowercase">
               <div className="text-[#000000] font-medium">ctrl + alt push-to-talk</div>
-              <div>instant voice &amp; screen cursor</div>
+              <div>win32 hook &middot; zero paywalls &middot; free forever</div>
             </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Floating Draggable .mov Windows (Desktop) */}
-      <div className="hidden lg:block relative max-w-7xl mx-auto h-[620px] -mt-16 pointer-events-none">
+      {/* Draggable Desktop .mov Windows (WebP posters, zero collisions) */}
+      <div className="hidden lg:block relative max-w-[1240px] mx-auto h-[600px] -mt-10 pointer-events-none">
         {MOV_WINDOWS.map((win) => {
           const z = activeZIndex[win.id] || 10;
+          const imgSrc = fallbackIds[win.id]
+            ? `https://i.ytimg.com/vi/${win.youtubeId}/hqdefault.jpg`
+            : `https://i.ytimg.com/vi_webp/${win.youtubeId}/mqdefault.webp`;
+
           return (
             <motion.div
               key={win.id}
@@ -162,109 +175,113 @@ export const DesktopHero: React.FC = () => {
                 top: win.initialY,
                 width: win.width,
               }}
-              initial={{ opacity: 0, scale: 0.92, rotate: win.rotation || 0 }}
-              animate={{ opacity: 1, scale: 1, rotate: win.rotation || 0 }}
-              transition={{ duration: 0.4 }}
-              whileDrag={{ scale: 1.02, rotate: 0 }}
-              className="absolute pointer-events-auto bg-card rounded-lg shadow-os-window border border-[#D5D5D5] overflow-hidden cursor-grab active:cursor-grabbing"
+              initial={{ opacity: 0, scale: 0.94, rotate: win.rotation }}
+              animate={{ opacity: 1, scale: 1, rotate: win.rotation }}
+              transition={{ duration: 0.35 }}
+              whileDrag={{ scale: 1.03, rotate: 0 }}
+              className="absolute pointer-events-auto"
             >
-              {/* OS Window Titlebar */}
-              <div className="os-titlebar h-7 px-3 flex items-center justify-between">
-                <div className="flex items-center space-x-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF736A] flex items-center justify-center group">
-                    <span className="text-[7px] text-[#5A0A0A] font-bold opacity-0 group-hover:opacity-100">×</span>
+              <div className="bg-white rounded-lg shadow-os-window border border-[#D5D5D5] overflow-hidden cursor-grab active:cursor-grabbing">
+                <div className="os-titlebar h-6 px-2.5 flex items-center justify-between">
+                  <div className="flex items-center space-x-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF736A]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#19C332]" />
                   </div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#19C332]" />
+                  <span className="text-[10px] text-[#777777] font-mono">&times;</span>
                 </div>
-                <div className="font-mono text-[11px] text-[#666666] truncate lowercase">
-                  {win.filename}
-                </div>
-                <div className="w-8" />
-              </div>
 
-              {/* Window Content: Video Stage */}
-              <div 
-                onClick={() => setActiveVideo({ id: win.youtubeId, title: win.title, filename: win.filename })}
-                className="relative bg-[#1A1A1A] h-40 flex items-center justify-center cursor-pointer group overflow-hidden"
-              >
-                {/* Poster Artwork Preview */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-slate-900 via-neutral-900 to-sky-950/40 opacity-90 group-hover:scale-105 transition-transform duration-300 flex flex-col justify-between p-3">
-                  <div className="font-mono text-[10px] text-sky-400/90 lowercase">
-                    {win.title}
-                  </div>
-                  <div className="font-mono text-[9px] text-gray-400 flex items-center justify-between">
-                    <span>1080p · 60fps</span>
-                    <span className="text-sky-300 group-hover:underline flex items-center">
-                      play <Play className="w-2.5 h-2.5 ml-1 fill-current" />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveVideo({ id: win.youtubeId, title: win.title, filename: win.filename })
+                  }
+                  className="relative block w-full bg-[#1A1A1A] aspect-video overflow-hidden group cursor-pointer"
+                  aria-label={`Play ${win.title}`}
+                >
+                  <img
+                    src={imgSrc}
+                    alt={win.title}
+                    width={310}
+                    height={174}
+                    loading={win.isLcp ? 'eager' : 'lazy'}
+                    decoding={win.isLcp ? 'sync' : 'async'}
+                    fetchPriority={win.isLcp ? 'high' : 'low'}
+                    onError={() => setFallbackIds((prev) => ({ ...prev, [win.id]: true }))}
+                    className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors flex items-center justify-center">
+                    <span className="w-11 h-11 rounded-full bg-white/90 text-[#000000] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <Play className="w-5 h-5 fill-current translate-x-0.5" />
                     </span>
                   </div>
-                </div>
-
-                {/* Central Play Button */}
-                <div className="relative z-10 w-11 h-11 rounded-full bg-white/20 backdrop-blur-xs border border-white/40 flex items-center justify-center group-hover:scale-110 group-hover:bg-white/30 transition-all shadow-lg">
-                  <Play className="w-5 h-5 text-white fill-white translate-x-0.5" />
-                </div>
+                </button>
+              </div>
+              <div className="mt-2 text-center font-mono text-[12px] text-[#444444] lowercase">
+                {win.filename}
               </div>
             </motion.div>
           );
         })}
 
-        {/* Yellow Sticky Note Easter Egg */}
+        {/* Verbatim Farza Founder's Note Yellow Sticky */}
         <motion.div
           drag
           dragMomentum={false}
-          style={{ zIndex: 30, left: 520, top: 120 }}
-          className="absolute pointer-events-auto w-64 bg-yellow-sticky rounded-xs p-4 shadow-sticky-note border border-[#E5D220] -rotate-2 cursor-grab active:cursor-grabbing font-sans text-xs text-[#222222] select-none"
+          style={{ zIndex: 25, left: 455, top: 65 }}
+          className="absolute pointer-events-auto w-[330px] bg-[#FEEA3D] rounded-sm p-5 shadow-sticky-note border border-[#E5D220] -rotate-1 cursor-grab active:cursor-grabbing text-[12px] text-[#1A1A1A] leading-relaxed"
         >
-          {/* Scotch Tape Graphic at Top */}
-          <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-5 bg-white/60 backdrop-blur-xs border border-white/40 shadow-xs rotate-1" />
-          <p className="italic leading-relaxed font-serif text-sm">
-            &ldquo;i made clicky because i wanted a real companion on my desktop that could see what i see and help me get things done.&rdquo;
+          <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 bg-white/65 border border-white/50 rotate-1" />
+          <p className="font-sans lowercase">
+            &ldquo;we all have access to the same ai models, yet very few of us unlock their full power! we just believe it&apos;s an interface problem. we wanna take the same frontier models everyone else is using, and make it so this technology can break out of uninspired chat interfaces and clunky terminals. we&apos;re trying to figure out the ai interface the next billion people will use. it&apos;s early! try out what we have today and lmk what you think. | farza, founder&rdquo;
           </p>
-          <div className="mt-2 text-right font-mono text-[10px] text-neutral-800">
-            &mdash; farza
-          </div>
-          <div className="mt-2 pt-2 border-t border-black/10 font-mono text-[10px] text-neutral-700 leading-tight">
-            windows 10/11 build & gemini integration by <strong>dwij kansagara</strong> (mit licensed, 100% free)
+          <div className="mt-3 pt-2 border-t border-black/10 font-mono text-[10px] text-[#333333] lowercase">
+            mit licensed open-source windows port &middot; made by <strong>dwij kansagara</strong>
           </div>
         </motion.div>
       </div>
 
-      {/* Video Modal Player */}
+      {/* Video Lightbox (Lazy YouTube-nocookie iframe with external fallback) */}
       {activeVideo && (
-        <div 
+        <div
           onClick={() => setActiveVideo(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
         >
-          <div 
+          <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl bg-card rounded-lg shadow-2xl border border-[#D5D5D5] overflow-hidden"
+            className="w-full max-w-3xl bg-white rounded-lg shadow-2xl border border-[#D5D5D5] overflow-hidden"
           >
             <div className="os-titlebar h-8 px-4 flex items-center justify-between">
-              <span className="font-mono text-xs text-[#666666]">{activeVideo.filename} &mdash; {activeVideo.title}</span>
-              <button 
-                onClick={() => setActiveVideo(null)}
-                className="text-[#666666] hover:text-[#000000] p-1"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="bg-[#1A1A1A] aspect-video w-full flex items-center justify-center relative">
-              <div className="text-center p-6 text-white max-w-md">
-                <div className="font-mono text-sm text-sky-400 mb-2">{activeVideo.title}</div>
-                <p className="text-xs text-gray-300 font-sans mb-4">
-                  live demonstration of heyclicky for windows running on google gemini with real-time screen awareness and audio.
-                </p>
+              <span className="font-mono text-xs text-[#444444] lowercase truncate">
+                {activeVideo.filename} &mdash; {activeVideo.title}
+              </span>
+              <div className="flex items-center gap-3">
                 <a
                   href={`https://www.youtube.com/watch?v=${activeVideo.id}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-aqua-glass px-5 py-2 text-xs font-mono inline-flex items-center"
+                  className="text-[11px] font-mono text-[#005EC4] hover:underline flex items-center gap-1"
                 >
-                  open video on youtube <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
+                  youtube <ExternalLink className="w-3 h-3" />
                 </a>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  className="text-[#595959] hover:text-[#000000] p-1"
+                  aria-label="Close video"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
+            </div>
+            <div className="bg-[#1A1A1A] aspect-video w-full">
+              <iframe
+                title={activeVideo.title}
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=1&rel=0`}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>

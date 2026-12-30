@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local testing with `npx wrangler dev` (never commit .dev.vars)
+GEMINI_API_KEY=your_google_ai_studio_api_key_here
+DEFAULT_GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_TTS_MODEL=gemini-3.8-flash-lite-tts
